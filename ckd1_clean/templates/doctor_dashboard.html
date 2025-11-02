@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="nav-bar">
+        <a href="{{ url_for('doctor_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('doctor_messages') }}">Patient Messages</a>
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    
+    <h1>Welcome, Dr. {{ username }}!</h1>
+    
+    <div class="grid-2">
+        <div class="card">
+            <h2>💬 Patient Messages</h2>
+            <p>View and respond to patient questions and concerns</p>
+            <a href="{{ url_for('doctor_messages') }}" class="btn" style="text-decoration: none; display: inline-block; margin-top: 15px;">View Messages</a>
+        </div>
+        
+        <div class="card">
+            <h2>ℹ️ System Information</h2>
+            <p><strong>Your Role:</strong> Doctor</p>
+            <ul style="margin-top: 15px; line-height: 1.8;">
+                <li>Respond to patient queries</li>
+                <li>Provide medical guidance</li>
+                <li>Review patient concerns</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>📋 Quick Guide</h2>
+        <ul style="line-height: 2;">
+            <li><strong>Patient Messages:</strong> View all patient questions and provide responses</li>
+            <li><strong>Communication:</strong> Patients can see your responses immediately after logging in</li>
+            <li><strong>Medical Advice:</strong> Provide guidance based on CKD predictions and patient concerns</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

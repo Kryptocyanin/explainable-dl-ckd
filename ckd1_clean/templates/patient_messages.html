@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="nav-bar">
+        <a href="{{ url_for('patient_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('patient_train') }}">Train Model</a>
+        <a href="{{ url_for('patient_predict') }}">Predict</a>
+        <a href="{{ url_for('patient_messages') }}">Messages</a>
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    
+    <h1>💬 Messages with Doctor</h1>
+    
+    <div class="card">
+        <h2>Your Conversation</h2>
+        
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="message-box message-{{ msg.sender }}">
+                    <strong>{% if msg.sender == 'patient' %}You{% else %}Doctor{% endif %}</strong>
+                    <small style="float: right; color: #666;">{{ msg.timestamp }}</small>
+                    <p style="margin-top: 10px;">{{ msg.message }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No messages yet. Ask your doctor a question below.</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h2>Ask Your Doctor</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>Your Question</label>
+                <textarea name="message" rows="4" placeholder="Type your question or concern here..." required></textarea>
+            </div>
+            <button type="submit" class="btn">📤 Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

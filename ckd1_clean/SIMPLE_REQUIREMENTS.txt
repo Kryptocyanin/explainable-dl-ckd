@@ -1,0 +1,79 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    WHAT YOU NEED - SIMPLE REQUIREMENTS                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1. PYTHON PACKAGES (Already Installed)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ✅ Flask
+   ✅ TensorFlow
+   ✅ Pandas
+   ✅ NumPy
+   ✅ scikit-learn
+
+2. YOUR TRAINING DATA (CSV File)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Required columns (24 minimum):
+   
+   age
+   blood_pressure
+   specific_gravity
+   albumin
+   sugar
+   red_blood_cells
+   pus_cell
+   pus_cell_clumps
+   bacteria
+   blood_glucose_random
+   blood_urea
+   serum_creatinine  ← MOST IMPORTANT
+   sodium
+   potassium
+   hemoglobin
+   packed_cell_volume
+   white_blood_cell_count
+   red_blood_cell_count
+   hypertension
+   diabetes_mellitus
+   coronary_artery_disease
+   appetite
+   pedal_edema
+   anemia
+
+   Optional: ckd_stage (if not provided, system auto-generates from creatinine)
+
+3. SAMPLE FILE PROVIDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ✅ sample_unlabeled_data.csv (15 patients, no ckd_stage)
+   
+   Use this to test the system!
+
+4. HOW TO USE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Step 1: Run application
+           python app.py
+
+   Step 2: Open browser
+           http://localhost:5000
+
+   Step 3: Login
+           Patient or Doctor (any username/password)
+
+   Step 4: Train
+           Upload CSV → Start Training
+
+   Step 5: Predict
+           Enter data or upload CSV → Get predictions
+
+THAT'S IT!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IF YOU HAVE ERRORS:
+• Make sure CSV has the 24 columns listed above
+• Most important: serum_creatinine column
+• At least 10+ patients in training data
+• Valid numeric and text values
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

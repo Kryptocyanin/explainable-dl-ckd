@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="nav-bar">
+        <a href="{{ url_for('patient_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('patient_train') }}">Train Model</a>
+        <a href="{{ url_for('patient_predict') }}">Predict</a>
+        <a href="{{ url_for('patient_messages') }}">Messages</a>
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    
+    <h1>🔮 CKD Stage Prediction</h1>
+    
+    {% if not model_exists %}
+    <div class="alert alert-error">
+        <h3>⚠️ Model Not Trained</h3>
+        <p>Please train the model first before making predictions.</p>
+        <a href="{{ url_for('patient_train') }}" class="btn">Go to Training</a>
+    </div>
+    {% else %}
+    
+    <div class="card">
+        <button onclick="showManualInput()" class="btn">📝 Manual Entry</button>
+        <button onclick="showTestData()" class="btn btn-secondary">📁 Upload Test CSV</button>
+    </div>
+    
+    <div id="manualInput" style="display: block;">
+        <form id="predictionForm" onsubmit="event.preventDefault(); predictManual();">
+            
+            <div class="card">
+                <h2>Language Selection</h2>
+                <div class="form-group">
+                    <label>Select Language for Recommendations</label>
+                    <select name="language">
+                        <option value="en">English</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Patient Demographics</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Age (years)</label>
+                        <input type="number" id="age" name="age" required min="0" max="120" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Pressure (mm Hg)</label>
+                        <input type="number" id="blood_pressure" name="blood_pressure" required value="80">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Urine Analysis</h2>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Specific Gravity</label>
+                        <input type="number" id="specific_gravity" name="specific_gravity" step="0.001" required value="1.020">
+                    </div>
+                    <div class="form-group">
+                        <label>Albumin (0-5)</label>
+                        <input type="number" id="albumin" name="albumin" required min="0" max="5" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Sugar (0-5)</label>
+                        <input type="number" id="sugar" name="sugar" required min="0" max="5" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Red Blood Cells</label>
+                        <select id="red_blood_cells" name="red_blood_cells" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pus Cell</label>
+                        <select id="pus_cell" name="pus_cell" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pus Cell Clumps</label>
+                        <select id="pus_cell_clumps" name="pus_cell_clumps" required>
+                            <option value="notpresent">Not Present</option>
+                            <option value="present">Present</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bacteria</label>
+                        <select id="bacteria" name="bacteria" required>
+                            <option value="notpresent">Not Present</option>
+                            <option value="present">Present</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Blood Tests</h2>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Blood Glucose Random (mg/dL)</label>
+                        <input type="number" id="blood_glucose_random" name="blood_glucose_random" required value="117">
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Urea (mg/dL)</label>
+                        <input type="number" id="blood_urea" name="blood_urea" required value="56">
+                    </div>
+                    <div class="form-group">
+                        <label>Serum Creatinine (mg/dL)</label>
+                        <input type="number" id="serum_creatinine" name="serum_creatinine" step="0.1" required value="3.8">
+                    </div>
+                    <div class="form-group">
+                        <label>Sodium (mEq/L)</label>
+                        <input type="number" id="sodium" name="sodium" required value="112">
+                    </div>
+                    <div class="form-group">
+                        <label>Potassium (mEq/L)</label>
+                        <input type="number" id="potassium" name="potassium" step="0.1" required value="2.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Hemoglobin (g/dL)</label>
+                        <input type="number" id="hemoglobin" name="hemoglobin" step="0.1" required value="11.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Packed Cell Volume (%)</label>
+                        <input type="number" id="packed_cell_volume" name="packed_cell_volume" required value="32">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Complete Blood Count</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>White Blood Cell Count</label>
+                        <input type="number" id="white_blood_cell_count" name="white_blood_cell_count" required value="6700">
+                    </div>
+                    <div class="form-group">
+                        <label>Red Blood Cell Count</label>
+                        <input type="number" id="red_blood_cell_count" name="red_blood_cell_count" step="0.1" required value="3.9">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Medical History & Symptoms</h2>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Hypertension</label>
+                        <select id="hypertension" name="hypertension" required>
+                            <option value="no">No</option>
+                            <option value="yes" selected>Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Diabetes Mellitus</label>
+                        <select id="diabetes_mellitus" name="diabetes_mellitus" required>
+                            <option value="no">No</option>
+                            <option value="yes" selected>Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Coronary Artery Disease</label>
+                        <select id="coronary_artery_disease" name="coronary_artery_disease" required>
+                            <option value="no" selected>No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Appetite</label>
+                        <select id="appetite" name="appetite" required>
+                            <option value="good">Good</option>
+                            <option value="poor" selected>Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pedal Edema</label>
+                        <select id="pedal_edema" name="pedal_edema" required>
+                            <option value="no">No</option>
+                            <option value="yes" selected>Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Anemia</label>
+                        <select id="anemia" name="anemia" required>
+                            <option value="no">No</option>
+                            <option value="yes" selected>Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">🔍 Predict CKD Stage</button>
+        </form>
+    </div>
+    
+    <div id="testDataInput" style="display: none;">
+        <div class="card">
+            <h2>Upload Test Dataset (CSV)</h2>
+            <form id="testFileForm" enctype="multipart/form-data" onsubmit="event.preventDefault(); predictCSV();">
+                <div class="form-group">
+                    <label>Test CSV File</label>
+                    <input type="file" name="test_file" accept=".csv" required>
+                    <small>Upload CSV file with same format as training data (with or without "ckd_stage" column)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Patient IDs/Numbers (Optional)</label>
+                    <input type="text" name="patient_ids" placeholder="e.g., 5 or 1,5,10 or 1-10 (leave blank for all)">
+                    <small>
+                        <strong>Examples:</strong><br>
+                        • Leave blank = Predict ALL patients<br>
+                        • <code>5</code> = Predict patient at row 5<br>
+                        • <code>1,5,10,15</code> = Predict specific patients<br>
+                        • <code>1-10</code> = Predict patients 1 through 10<br>
+                        • <code>1-5,10,15-20</code> = Mixed selection
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Language for Recommendations</label>
+                    <select name="language">
+                        <option value="en">English</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="te">Telugu (తெలుగు)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">🔍 Predict Selected Patients</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="predictionResult"></div>
+    
+    {% endif %}
+</div>
+{% endblock %}

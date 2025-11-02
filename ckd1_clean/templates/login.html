@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 500px;">
+    <h1>🔐 Login</h1>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>User Type</label>
+            <select name="user_type" required>
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="Enter username">
+        </div>
+        
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Enter password">
+        </div>
+        
+        <button type="submit" class="btn">Login</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary" style="text-decoration: none; display: inline-block; margin-left: 10px;">Back</a>
+    </form>
+    
+    <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+        <p><strong>Demo Mode:</strong> Use any username and password to login</p>
+    </div>
+</div>
+{% endblock %}

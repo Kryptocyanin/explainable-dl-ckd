@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="nav-bar">
+        <a href="{{ url_for('doctor_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('doctor_messages') }}">Patient Messages</a>
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    
+    <h1>💬 Patient Messages</h1>
+    
+    {% if messages %}
+        {% for patient_id, patient_messages in messages.items() %}
+            <div class="card">
+                <h2>👤 Patient: {{ patient_id }}</h2>
+                
+                {% for msg in patient_messages %}
+                    <div class="message-box message-{{ msg.sender }}">
+                        <strong>{% if msg.sender == 'patient' %}Patient{% else %}You (Doctor){% endif %}</strong>
+                        <small style="float: right; color: #666;">{{ msg.timestamp }}</small>
+                        <p style="margin-top: 10px;">{{ msg.message }}</p>
+                    </div>
+                {% endfor %}
+                
+                <form method="POST" style="margin-top: 20px;">
+                    <input type="hidden" name="patient_id" value="{{ patient_id }}">
+                    <div class="form-group">
+                        <label>Your Response</label>
+                        <textarea name="reply" rows="4" placeholder="Type your response here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">📤 Send Reply</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p>No patient messages yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

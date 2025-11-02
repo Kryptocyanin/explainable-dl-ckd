@@ -1,0 +1,14 @@
+{
+  "arav": [
+    {
+      "sender": "patient",
+      "message": "I am having severe nosia",
+      "timestamp": "2025-11-02 11:15:04"
+    },
+    {
+      "sender": "doctor",
+      "message": "what can i do?\r\n",
+      "timestamp": "2025-11-02 11:15:30"
+    }
+  ]
+}

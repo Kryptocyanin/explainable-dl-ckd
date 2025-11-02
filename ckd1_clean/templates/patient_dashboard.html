@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="nav-bar">
+        <a href="{{ url_for('patient_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('patient_train') }}">Train Model</a>
+        <a href="{{ url_for('patient_predict') }}">Predict</a>
+        <a href="{{ url_for('patient_messages') }}">Messages</a>
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    
+    <h1>Welcome, {{ username }}!</h1>
+    
+    <div class="grid-2">
+        <div class="card">
+            <h2>🎯 Train Model</h2>
+            <p>Upload training data and train the prediction model</p>
+            <a href="{{ url_for('patient_train') }}" class="btn" style="text-decoration: none; display: inline-block; margin-top: 15px;">Go to Training</a>
+        </div>
+        
+        <div class="card">
+            <h2>🔮 Make Prediction</h2>
+            <p>Predict CKD stage for patients</p>
+            <a href="{{ url_for('patient_predict') }}" class="btn" style="text-decoration: none; display: inline-block; margin-top: 15px;">Start Prediction</a>
+        </div>
+        
+        <div class="card">
+            <h2>💬 Messages</h2>
+            <p>Communicate with doctor</p>
+            <a href="{{ url_for('patient_messages') }}" class="btn" style="text-decoration: none; display: inline-block; margin-top: 15px;">View Messages</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
